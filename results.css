@@ -1,0 +1,78 @@
+#baseStillBoard[hidden], #timeControl[hidden] {display:none}
+.choices,.gallery-tools,.source-links,.sample-caption,.plot-head {
+  display:flex; align-items:center; flex-wrap:wrap; gap:10px;
+}
+.choices {gap:4px}
+.choices button,.gallery-tools select,.plot select,.text-link,#stages button {
+  font:inherit; font-weight:650; font-size:14px; color:#36536b; cursor:pointer;
+  border:0; background:transparent; padding:10px 14px; border-radius:9px;
+}
+.choices button:hover,#stages button:hover {background:#e0efeb}
+.choices button[aria-pressed=true] {background:#116e69; color:white}
+#splitPane {max-width:980px; margin:auto}
+.split-photo,.sample {position:relative; overflow:hidden; border-radius:18px; background:#dfebe7}
+.split-photo {aspect-ratio:16/9; isolation:isolate}
+.split-photo img,.split-photo input {position:absolute; inset:0; width:100%; height:100%; margin:0}
+#splitReal {clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+.split-photo span {position:absolute; left:16px; top:16px; background:#10283dda; color:white; font-size:13px; font-weight:700; padding:7px 12px; border-radius:8px}
+#splitLabel {left:auto; right:16px; background:#066963eb}
+.divider {position:absolute; left:var(--split,50%); top:0; height:100%; width:2px; background:white; box-shadow:0 0 6px #0006}
+.divider b {position:absolute; top:50%; transform:translate(-50%,-50%); width:44px; text-align:center; line-height:44px; border-radius:50%; background:white; color:#116e69; font-size:24px; box-shadow:0 3px 18px #00162640}
+.split-photo input {opacity:0; cursor:ew-resize; touch-action:pan-y}
+.split-photo:focus-within {outline:3px solid #16877f; outline-offset:4px}
+#methodChoice {justify-content:center; margin-top:14px}
+#qualitative .section-title em, #qualitative .section-kicker, #qualitative .text-link {color:#117671}
+.result-focus,.case-layout,.sample-pair {display:grid; grid-template-columns: 4fr 6fr; gap:6%; align-items:center; margin:38px 0}
+.result-section {margin-top:clamp(70px,9vw,128px)}
+#score {font-size:clamp(54px,6vw,86px); line-height:1; letter-spacing:-.055em; margin:24px 0 12px; color:#107c75}
+#score::before {content:attr(data-label); display:block; font-size:15px; letter-spacing:0; margin-bottom:10px}
+#finding {font-size:17px; line-height:1.55; color:#486179; margin:0 0 10px}
+.text-link {display:inline-block; padding:8px 0; text-decoration:underline; text-underline-offset:4px}
+.plot {padding:clamp(16px,3vw,38px); background:#fff; border-radius:20px; border:1px solid #d7e3df}
+.plot-head,.sample-caption {justify-content:space-between; color:#52687d; font-size:14px}
+.plot-head {margin-bottom:26px}
+.gallery-tools select,.plot select {background:#fff; border:1px solid #c8d7d6; color:#193b58; max-width:100%}
+.result-line {display:grid; align-items:center; grid-template-columns:108px 1fr 58px; gap:12px; font-size:15px; color:#485e72; margin:21px 0}
+.result-line b {text-align:right; font-variant-numeric:tabular-nums}
+.result-line i,.result-line i::after {display:block; border-radius:8px; height:10px; background:#edf2f3}
+.result-line i::after {content:''; width:var(--length); background:#92a9be}
+.result-line.ours {color:#066e67; font-weight:750}
+.result-line.ours i::after {background:#14988b}
+.result-data {border-top:1px solid #ccd9db; scroll-margin-top:85px}
+.result-data:last-of-type,#motion-replay {border-bottom:1px solid #ccd9db}
+.result-data summary {padding:20px 0; cursor:pointer; font-size:16px; font-weight:650; list-style:none}
+.result-data summary span {float:right; color:#13746d; font-size:14px}
+.result-data summary span::after {content:' ＋'}
+.result-data[open] summary span::after {content:' −'}
+.result-data figure {margin-bottom:30px}
+.result-data figcaption {display:none}
+#stages button {display:block; width:100%; border-radius:0; padding:19px; text-align:left; font-size:19px; border-left:3px solid #d5e1df; white-space:pre-wrap}
+#stages button[aria-pressed=true] {background:#e9f4ee; color:#086c65; border-color:#00867b}
+#stages span {display:block; font-size:15px; font-weight:400; line-height:1.55; margin:10px 0 0; color:#385369}
+.sample img {position:absolute; max-width:none; height:auto; display:block}
+.sample-caption {margin-top:10px}
+.gallery-tools {margin-top:32px}
+.gallery-tools .choices {margin-right:auto}
+.sample-pair {grid-template-columns:1fr 1fr; gap:18px; margin:20px 0 0}
+.sample-pair h3 {font-size:16px; margin:0 0 10px}
+#modelName {color:#08746c}
+#timeControl {display:flex; align-items:center; gap:12px; flex:1}
+#timeControl input {accent-color:#117671; flex:1; max-width:440px; min-width:80px}
+#fullPlate {margin-left:auto}
+.source-links {margin-top:22px}
+@media(max-width:850px) {
+  .result-focus,.case-layout,.sample-pair {grid-template-columns:100%; gap:22px}
+  .result-line {grid-template-columns:88px 1fr 46px; gap:6px; font-size:13px}
+  .choices button,.gallery-tools select {font-size:13px; padding:9px}
+  .result-data summary {font-size:14px}
+  .result-data summary span {font-size:0}
+  .result-data summary span::after {font-size:16px}
+  #stages button {padding:12px; font-size:16px}
+  .split-photo span {top:8px; left:8px; padding:5px 8px; font-size:11px}
+  #splitLabel {right:8px}
+}
+#cases,#diagnosis {scroll-margin-top:90px}
+.sample-pair button.sample {width:100%; border:none; padding:0; display:block; cursor:zoom-in}
+#frameZoom {margin:auto; padding:0; width:min(94vw,145vh); border:none; background:transparent}
+#frameZoom::backdrop {background:#051526e6}
+#frameZoom button {display:block; margin-left:auto; padding:4px 10px; font-size:30px; color:white; cursor:pointer; border:0; background:transparent}

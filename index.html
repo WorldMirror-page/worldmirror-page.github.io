@@ -389,6 +389,8 @@
       .demo-foot { flex-direction: column; align-items: stretch; }
     }
   </style>
+  <link rel="stylesheet" href="results.css">
+  <script defer src="results.js"></script>
 </head>
 <body>
   <div class="progress" id="progress"></div>
@@ -397,7 +399,7 @@
       <a class="brand" href="#top" aria-label="WorldMirror home"><span class="brand-mark"><img src="logo.png" alt="" width="34" height="34"></span><span>WorldMirror</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
       <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-        <a href="#story">Overview</a><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#replay">Demos</a><a href="#qualitative">Qualitative</a><a class="nav-action" href="#citation">Citation</a>
+        <a href="#story">Overview</a><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#replay">Demos</a><a href="#qualitative">Results</a><a class="nav-action" href="#citation">Citation</a>
       </nav>
     </div>
   </header>
@@ -601,14 +603,25 @@
 
     <section class="section baselines" id="baselines">
       <div class="section-inner">
-        <div class="reveal"><div class="section-kicker">Comparison</div><h2 class="section-title">The same scene, <em>four reconstructions.</em></h2><p class="demo-lead">First frames side by side, then the same recorded trajectory replayed in each reconstruction.</p></div>
+        <div class="reveal"><div class="section-kicker">Comparison</div><h2 class="section-title">The same scene, <em>four reconstructions.</em></h2><p class="demo-lead">Drag the divider to compare the recorded frame with a reconstruction. Switch to Grid to see all four methods.</p></div>
         <div class="scene-switch" id="baseSwitch" role="tablist" aria-label="Comparison scenes"></div>
 
         <div class="compare-block reveal">
           <header class="compare-heading">
             <h3>First frame<span>Appearance and layout at t = 0</span></h3>
+            <div class="choices" id="viewMode"><button aria-pressed="true">Slider</button><button aria-pressed="false">Grid</button></div>
           </header>
-          <div class="method-board" id="baseStillBoard">
+          <div id="splitPane">
+            <div class="split-photo">
+              <img id="splitModel" alt="">
+              <img id="splitReal" alt="">
+              <span>Real</span><span id="splitLabel">WorldMirror</span>
+              <div class="divider" aria-hidden="true"><b>‹  ›</b></div>
+              <input type="range" min="0" max="100" value="50" aria-label="Recorded frame percentage">
+            </div>
+            <div class="choices" id="methodChoice" aria-label="Reconstruction method"></div>
+          </div>
+          <div class="method-board" id="baseStillBoard" hidden>
             <article class="method-card"><h3>Real</h3><figure class="shot"><img class="zoomable" data-still="gt" alt=""></figure></article>
             <article class="method-card"><h3>RoboSnap</h3><figure class="shot"><img class="zoomable" data-still="robosnap" alt=""></figure></article>
             <article class="method-card"><h3>RoLA</h3><figure class="shot"><img class="zoomable" data-still="rola" alt=""></figure></article>
@@ -636,8 +649,21 @@
 
     <section class="section gallery" id="qualitative">
       <div class="section-inner">
-        <div class="reveal"><div class="section-kicker">04 · Qualitative</div></div>
-        <div class="placed-table" id="appearance">
+        <div id="evidence" class="section-kicker">04 · Key results</div>
+        <h2 class="section-title">From pixels to <em>physical contact.</em></h2>
+        <div class="result-focus">
+          <div class="readout">
+            <div id="measureGroup" class="choices"></div>
+            <h3 id="score"></h3>
+            <p id="finding"></p>
+            <a id="exampleLink" class="text-link"></a>
+          </div>
+          <div class="plot">
+            <div class="plot-head"><select id="measure" aria-label="Comparison metric"></select><small id="direction"></small></div>
+            <div id="bars" aria-live="polite"></div>
+          </div>
+        </div>
+        <details class="result-data" id="appearance"><summary>Table 2 · Appearance<span>Full results</span></summary>
           <p class="table-lead">Appearance is measured on the same ten exterior views.</p>
           <figure class="paper-table-block">
             <figcaption>Table 2</figcaption>
@@ -694,8 +720,8 @@
               </table>
             </div>
           </figure>
-        </div>
-        <div class="placed-table" id="layout">
+        </details>
+        <details class="result-data" id="layout"><summary>Table 3 · Spatial layout<span>Full results</span></summary>
           <p class="table-lead">Layout is a separate contract from pixels: WorldMirror is best on relative distance, and GPT-6 Astra is better on IoU and position error.</p>
           <figure class="paper-table-block">
             <figcaption>Table 3</figcaption>
@@ -754,12 +780,9 @@
               </table>
             </div>
           </figure>
-        </div>
-        <div class="reveal subsection-head" id="evidence"><h2 class="section-title">Fidelity is a <em>three-part contract.</em></h2></div>
-        <div class="metric-strip"><article class="metric-card cyan reveal"><span>Motion replay</span><strong data-count="1.79" data-decimals="2" data-suffix=" cm">1.79 cm</strong><p>Displacement error when the recorded trajectory is replayed in Isaac Sim.</p></article><article class="metric-card orange reveal"><span>Physical interaction</span><strong data-count="0.873" data-decimals="3">0.873</strong><p>Contact F1 during that same replay.</p></article><article class="metric-card lime reveal"><span>Replay success</span><strong data-count="100" data-decimals="0" data-suffix="%">100%</strong><p>Recorded trajectories that complete in simulation, without retargeting.</p></article></div>
-        <div class="evidence-grid"><div class="evidence-copy reveal"><h3>The recorded motion still fits the reconstructed world.</h3><p>The comparison is trajectory replay in Isaac Sim, not a real-robot policy evaluation. Lower displacement error means the replay stays closer to the demonstration.</p></div><div class="chart-card reveal"><div class="metric-bars"><div class="bar-row"><label>WorldMirror</label><div class="bar-track"><div class="bar-fill" data-width="94%"></div></div><small data-count="1.79" data-decimals="2">1.79</small></div><div class="bar-row"><label>GPT-6 Astra</label><div class="bar-track"><div class="bar-fill" data-width="48%"></div></div><small data-count="11.17" data-decimals="2">11.17</small></div><div class="bar-row"><label>RoLA</label><div class="bar-track"><div class="bar-fill" data-width="18%"></div></div><small data-count="24.70" data-decimals="2">24.70</small></div></div><p class="chart-caption">Displacement error in centimeters. Longer bars correspond to lower error.</p></div></div>
-        <div class="placed-table" id="motion-replay">
-          <p class="table-lead">The cards above are the headline of this table: trajectory replay in Isaac Sim, not a real-robot policy result.</p>
+        </details>
+        <details class="result-data" id="motion-replay"><summary>Table 4 · Trajectory replay<span>Full results</span></summary>
+          <p class="table-lead">These measurements describe recorded trajectories replayed in Isaac Sim. They do not measure real-robot policy performance.</p>
           <figure class="paper-table-block">
             <figcaption>Table 4</figcaption>
             <div class="paper-table-scroll" tabindex="0">
@@ -811,25 +834,19 @@
               </table>
             </div>
           </figure>
-        </div>
-        <div class="case-figure reveal">
-          <p class="table-lead">A single replay reveals the difference between stopping after failure and using verification to refine the world.</p>
-          <div class="diagnosis-card">
-            <figure class="art-frame">
-              <img class="zoomable" src="failure_case_diagnosis.png" width="1135" height="1312" alt="Failure diagnosis on a rail task. Without verification feedback the object stays still. Full WorldMirror diagnoses the failure and the object reaches the target." loading="lazy" decoding="async" />
-            </figure>
-            <div class="diagnosis-copy">
-              <span class="diagnosis-label">Failure diagnosis</span>
-              <h3>Verification closes the loop.</h3>
-              <p>WorldMirror reads the failed replay, identifies the mismatch, and refines the executable world until the object reaches its target placement.</p>
-              <div class="diagnosis-points">
-                <div class="diagnosis-point"><i></i><div><strong>Without verification</strong>The object stays where the first replay left it.</div></div>
-                <div class="diagnosis-point success"><i></i><div><strong>Full WorldMirror</strong>The failure is diagnosed and the placement is corrected.</div></div>
-              </div>
+        </details>
+        <div class="result-section" id="diagnosis">
+          <div class="section-kicker">05 · Agent refinement</div>
+          <h2 class="section-title">What happens after <em>a failed replay?</em></h2>
+          <div class="case-layout">
+            <div id="stages"></div>
+            <div>
+              <div class="sample" id="caseImage"><img src="failure_case_diagnosis.png" loading="lazy" alt="Rail task"></div>
+              <div class="sample-caption"><span id="caseCaption"></span><button class="text-link" data-figure-src="failure_case_diagnosis.png" data-alt="Rail task diagnosis and refinement">Full figure ↗</button></div>
             </div>
           </div>
         </div>
-        <div class="placed-table" id="refinement">
+        <details class="result-data" id="refinement"><summary>Table 5 · Refinement strategies<span>Full results</span></summary>
           <p class="table-lead">Effect of verification-driven adaptive refinement on replay performance. One-pass performs reconstruction followed by a single replay attempt. Fixed Iterative repeatedly applies refinement without failure-aware diagnosis. Full WorldMirror performs structured failure diagnosis and targeted refinement.</p>
           <figure class="paper-table-block">
             <figcaption>Table 5</figcaption>
@@ -882,8 +899,8 @@
               </table>
             </div>
           </figure>
-        </div>
-        <div class="placed-table" id="components">
+        </details>
+        <details class="result-data" id="components"><summary>Table 6 · Component ablation<span>Full results</span></summary>
           <p class="table-lead">Component ablation of WorldMirror on the rail manipulation task. The ablations remove stateful memory, adaptive routing, or feedback-driven refinement. The latter corresponds to the One-pass setting, which performs only one replay without subsequent refinement.</p>
           <figure class="paper-table-block">
             <figcaption>Table 6</figcaption>
@@ -941,13 +958,31 @@
               </table>
             </div>
           </figure>
+        </details>
+        <div class="result-section" id="cases">
+          <div class="section-kicker">06 · Qualitative gallery</div>
+          <h2 class="section-title">Look closer, <em>frame by frame.</em></h2>
+          <div class="gallery-tools">
+            <div class="choices" id="galleryMode"></div>
+            <select id="caseSelect" aria-label="Gallery example"></select>
+            <select id="modelSelect" aria-label="Gallery method"></select>
+          </div>
+          <dialog id="frameZoom"><button aria-label="Close enlarged frame">×</button><div class="sample"></div></dialog>
+          <div class="sample-pair">
+            <div><h3>Real</h3><button type="button" class="sample"><img loading="lazy" alt=""></button></div>
+            <div><h3 id="modelName"></h3><button type="button" class="sample"><img loading="lazy" alt=""></button></div>
+          </div>
+          <div class="sample-caption">
+            <label id="timeControl" hidden><span></span><input type="range" min="0" max="5" value="2" aria-label="Wrist frame"></label>
+            <button class="text-link" id="fullPlate" data-figure-src="4scene_methods.png" data-alt="All scene comparisons">Full figure ↗</button>
+          </div>
         </div>
-        <div class="qual-figures"><div class="reveal"><h2 class="section-title">The mirror should hold up <em>frame by frame.</em></h2></div><div class="gallery-layout"><div class="gallery-tabs reveal"><button class="gallery-tab is-active" data-image="4scene_methods.png" data-alt="Four scene comparisons across GT, RoboSnap, RoLA, GPT-6 Astra, and WorldMirror" data-tall="false"><strong>Scene fidelity</strong><span>Real appearance, layout, and object placement.</span></button><button class="gallery-tab" data-image="wrist_timeline.png" data-alt="Wrist-view timeline comparison for rigid, separable, and articulated objects" data-tall="true"><strong>Trajectory replay</strong><span>Correspondence over time, from first frame to completion.</span></button></div><div class="gallery-display reveal"><div class="art-frame"><img id="galleryImage" class="zoomable" src="4scene_methods.png" alt="Four scene comparisons across GT, RoboSnap, RoLA, GPT-6 Astra, and WorldMirror" loading="lazy" decoding="async" /></div></div></div></div>
       </div>
     </section>
 
     <section class="section citation" id="citation">
-      <div class="section-inner"><div class="section-kicker reveal" style="color:var(--cyan)">Citation</div><div class="citation-grid"><div class="reveal"><h2 class="section-title">Build on the <em>mirror.</em></h2><p class="citation-copy">Use the title and BibTeX below when you want to reference the WorldMirror project.</p></div><div class="bib reveal"><button class="copy" id="copyBib">Copy BibTeX</button><code id="bibText">@misc{xu2026worldmirror,
+      <div class="section-inner"><div class="section-kicker reveal" style="color:var(--cyan)">Citation</div><div class="citation-grid"><div class="reveal"><h2 class="section-title">Build on the <em>mirror.</em></h2><p class="citation-copy">Cite WorldMirror using the BibTeX entry.</p>
+        <div class="source-links"><a class="btn btn-primary" href="https://arxiv.org/abs/2610.31834" target="_blank" rel="noopener">Paper ↗</a><a class="btn btn-secondary" href="https://github.com/WorldMirror-page/worldmirror-page.github.io" target="_blank" rel="noopener">Website on GitHub ↗</a></div></div><div class="bib reveal"><button class="copy" id="copyBib">Copy BibTeX</button><code id="bibText">@misc{xu2026worldmirror,
   title={WorldMirror: Agentic Real-to-Sim Generation of Interactive Worlds from In-the-Wild Robot Demonstrations},
   author={Tianling Xu and Weijie Wan and Honghao Su and Kailun Su and Junyuan Tang and Huichi Zhou and Haozheng Zhang and Qi Xiong and Ping Luo and Wenbo Ding and Tianxing Chen and Yue Chen},
   year={2026},
@@ -1521,17 +1556,11 @@
       syncCycle();
     }, { threshold: .25 }).observe(loopPanel);
 
-    const galleryImage = document.getElementById('galleryImage');
-    document.querySelectorAll('.gallery-tab').forEach(tab => tab.addEventListener('click', () => {
-      document.querySelectorAll('.gallery-tab').forEach(t => t.classList.remove('is-active')); tab.classList.add('is-active');
-      galleryImage.src = tab.dataset.image; galleryImage.alt = tab.dataset.alt; galleryImage.classList.toggle('tall', tab.dataset.tall === 'true');
-    }));
-
     const copyBib = document.getElementById('copyBib');
     copyBib.addEventListener('click', async () => { try { await navigator.clipboard.writeText(document.getElementById('bibText').textContent); copyBib.textContent = 'Copied'; copyBib.classList.add('copied'); setTimeout(() => { copyBib.textContent='Copy BibTeX'; copyBib.classList.remove('copied'); }, 1800); } catch(e) { copyBib.textContent='Select text'; } });
     const lightbox = document.getElementById('lightbox'), lightboxImage = document.getElementById('lightboxImage');
     document.querySelectorAll('.zoomable').forEach(img => img.addEventListener('click', () => { lightboxImage.src = img.src; lightboxImage.alt = img.alt; lightbox.classList.add('open'); }));
-    document.querySelectorAll('[data-figure-src]').forEach(button => button.addEventListener('click', () => { lightboxImage.src = button.dataset.figureSrc; lightboxImage.alt = button.querySelector('img').alt; lightbox.classList.add('open'); document.getElementById('closeLightbox').focus(); }));
+    document.querySelectorAll('[data-figure-src]').forEach(button => button.addEventListener('click', () => { lightboxImage.src = button.dataset.figureSrc; lightboxImage.alt = button.dataset.alt; lightbox.classList.add('open'); document.getElementById('closeLightbox').focus(); }));
     document.getElementById('closeLightbox').addEventListener('click', () => lightbox.classList.remove('open'));
     lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('open'); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
@@ -1870,6 +1899,7 @@
         baseStills[key].src = stillSrc;
         baseStills[key].alt = `${scene[1]}, ${key === 'gt' ? 'recorded frame' : 'reconstructed frame'}`;
       });
+      baseSwitch.dispatchEvent(new Event('scenechange'));
       const clips = [];
       Object.entries(baseReplayMethods).forEach(([key, file]) => {
         const stillSrc = `${baseRoot}${scene[0]}/${key}.png${stillBust}`;
