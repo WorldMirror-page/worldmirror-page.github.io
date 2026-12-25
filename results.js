@@ -43,6 +43,26 @@
   });
 
   // Column order follows Tables 2–4. Missing values stay unplotted.
+  const measurements = {
+    "appearance": [
+      ["RoLA", "13.53", "0.587", "0.506", "0.206", "0.480"],
+      ["RoboSnap", "10.30", "0.483", "0.641", "0.209", "0.532"],
+      ["GPT-6 Astra", "11.90", "0.515", "0.606", "0.299", "0.472"],
+      ["WorldMirror", "13.57", "0.570", "0.427", "0.168", "0.570"]
+    ],
+    "layout": [
+      ["RoLA", "0.232", "30.65", "0.814", "0.542"],
+      ["RoboSnap", "0.313", "27.79", "0.644", "0.583"],
+      ["SimFoundry", "0.169", "19.54", "0.627", "0.507"],
+      ["GPT-6 Astra", "0.598", "8.72", "0.552", "0.331"],
+      ["WorldMirror", "0.469", "9.66", "0.557", "0.219"]
+    ],
+    "motion-replay": [
+      ["RoLA", "24.70", "40.80", "53.00", "10.30", "–", "–"],
+      ["GPT-6 Astra", "11.17", "21.98", "81.30", "10.82", "0.653", "40%"],
+      ["WorldMirror", "1.79", "5.83", "10.90", "1.64", "0.873", "100%"]
+    ],
+  };
   const groups = [
     ['appearance', ['PSNR ↑','SSIM ↑','LPIPS ↓','DISTS ↓','Aesthetic ↑'], 2,
      'Across ten exterior views, WorldMirror has the lowest LPIPS and DISTS. RoLA leads on SSIM.', 'Compare first frames', '#baselines'],
@@ -63,10 +83,8 @@
       const col = metric.selectedIndex;
       const lower = labels[col].endsWith('↓');
       el('direction').textContent = lower ? 'Lower is better' : 'Higher is better';
-      const rows = [...el(id).querySelectorAll('tbody tr')].map(row => ({
-        name: row.querySelector('th').firstChild.textContent.trim(),
-        value: row.querySelectorAll('.num')[col].textContent.trim(),
-        ours: row.classList.contains('wm')
+      const rows = measurements[id].map(([name, ...values]) => ({
+        name, value: values[col], ours: name === 'WorldMirror'
       }));
       el('score').dataset.label = 'WorldMirror · ' + labels[col].slice(0,-2);
       el('score').textContent = rows.find(row => row.ours).value;
@@ -84,13 +102,6 @@
     };
     metric.onchange();
   });
-  function openLinkedTable() {
-    const table = el(location.hash.slice(1));
-    if (table?.matches('details.result-data')) table.open = true;
-  }
-  openLinkedTable();
-  window.addEventListener('hashchange',openLinkedTable);
-
   // Show individual panels of the original figures without duplicating assets.
   function frame(img, src, width, x, y, w, h, alt) {
     if (img.getAttribute('src') !== src) img.src = src;

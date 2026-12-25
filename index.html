@@ -7,7 +7,7 @@
   <meta name="description" content="WorldMirror — Agentic real-to-sim generation of interactive worlds from in-the-wild robot demonstrations." />
   <title>WorldMirror</title>
   <link rel="icon" href="logo.png" type="image/png">
-  <link rel="preload" as="image" href="hero-bg.jpg">
+  <link rel="preload" as="image" href="hero-first-frame.jpg">
   <style>
     :root {
       --ink: #0a1021;
@@ -127,6 +127,7 @@
     .dark-section .section-title em { color: var(--cyan); }
     .method-intro { display:grid; grid-template-columns: .85fr 1.15fr; gap: 60px; align-items:end; }
     .method-copy { color: #aab5cb; max-width: 480px; font-size:17px; }
+    .method-art img { display:block; width:100%; height:auto; }
     .method-art { margin-top: 58px; position:relative; }
     .art-frame { border:1px solid rgba(181,255,241,.28); border-radius: 22px; padding: 13px; background: rgba(255,255,255,.045); }
     .art-frame img { border-radius:13px; width:100%; height:auto; background:#f5f5ef; }
@@ -407,13 +408,13 @@
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-bg" aria-hidden="true">
-        <video poster="hero-bg.jpg" class="is-active is-front" src="hero-120412.mp4" autoplay muted playsinline preload="auto" fetchpriority="high"></video>
+        <video poster="hero-first-frame.jpg" class="is-active is-front" src="hero-120412.mp4" autoplay muted playsinline preload="auto" fetchpriority="high"></video>
         <video data-src="hero-173756.mp4" muted playsinline preload="none"></video>
       </div>
       <div class="hero-inner">
         <h1 id="hero-title"><span class="project-name">World<em>Mirror</em></span><span class="paper-title">Agentic Real-to-Sim Generation of Interactive Worlds from In-the-Wild Robot Demonstrations</span></h1>
         <p class="authors">Tianling Xu<sup>1,*</sup>, Weijie Wan<sup>1,*</sup>, Honghao Su<sup>1,*</sup>, Kailun Su<sup>1</sup>, Junyuan Tang<sup>1</sup>, Huichi Zhou<sup>4</sup>, Haozheng Zhang<sup>4</sup>, Qi Xiong<sup>1,2</sup>, Ping Luo<sup>3</sup>, Wenbo Ding<sup>1,2,†</sup>, Tianxing Chen<sup>1,3,†</sup>, Yue Chen<sup>1,5,†</sup><span class="author-affil"><sup>1</sup>Xspark AI <sup>2</sup>Tsinghua University <sup>3</sup>The University of Hong Kong <sup>4</sup>University College London <sup>5</sup>Peking University</span><span class="author-note"><sup>*</sup>Equal contribution. <sup>†</sup>Corresponding authors.</span></p>
-        <div class="hero-cta"><a class="btn btn-primary" href="https://arxiv.org/abs/2610.31834" target="_blank" rel="noopener">Paper</a><button class="btn btn-secondary" type="button" aria-expanded="false" aria-controls="code-status" id="code-button">Code</button><a class="btn btn-secondary" href="#replay">Replay</a><span id="code-status" role="status" hidden>Code is not publicly available yet.</span></div>
+        <div class="hero-cta"><a class="btn btn-primary" href="https://arxiv.org/abs/2610.31834" target="_blank" rel="noopener">Paper</a><button class="btn btn-secondary" type="button" aria-expanded="false" aria-controls="code-status" id="code-button">Code</button><a class="btn btn-secondary" href="#replay">Replay</a><span id="code-status" role="status" hidden>Soon</span></div>
       </div>
     </section>
     <div class="signal"><div class="signal-inner"><div class="signal-flow"><span>RGB video</span><i></i><span>World program</span><i></i><span>Interactive twin</span><i></i><span>Trajectory replay</span></div><span>One shared camera-anchored coordinate system</span></div></div>
@@ -444,7 +445,7 @@
     <section class="section dark-section" id="method">
       <div class="section-inner">
         <div class="method-intro reveal"><div><div class="section-kicker">02 · Method</div><h2 class="section-title">An agent that <em>builds, checks,</em> and builds again.</h2></div><p class="method-copy">Instead of a fixed pipeline, a router agent maintains a structured world state, delegates to specialized tools, and uses verification feedback to decide what to revisit next.</p></div>
-        <div class="method-art reveal"><div class="art-frame"><img src="framework-v5.png" width="4800" height="2700" alt="WorldMirror framework diagram showing the agentic real-to-sim reconstruction loop" loading="lazy" decoding="async" /></div></div>
+        <div class="method-art reveal"><img src="framework-v5.png" width="4800" height="2700" alt="WorldMirror framework diagram showing the agentic real-to-sim reconstruction loop" loading="lazy" decoding="async" /></div>
         <div class="method-loop reveal" role="group" aria-label="Router workflow">
           <div class="orbit">
             <div class="orbit-arm"></div>
@@ -663,178 +664,7 @@
             <div id="bars" aria-live="polite"></div>
           </div>
         </div>
-        <details class="result-data" id="appearance"><summary>Table 2 · Appearance<span>Full results</span></summary>
-          <p class="table-lead">Appearance is measured on the same ten exterior views.</p>
-          <figure class="paper-table-block">
-            <figcaption>Table 2</figcaption>
-            <div class="paper-table-scroll" tabindex="0">
-              <table class="paper-table">
-                <thead>
-                  <tr>
-                    <th scope="col" class="left">Type</th>
-                    <th scope="col" class="left">Method</th>
-                    <th scope="col">PSNR ↑</th>
-                    <th scope="col">SSIM ↑</th>
-                    <th scope="col">LPIPS ↓</th>
-                    <th scope="col">DISTS ↓</th>
-                    <th scope="col">Aesthetic ↑</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="cat" rowspan="2">Open-source</td>
-                    <th scope="row">RoLA <span class="cite">(Zhao et al., 2025)</span></th>
-                    <td class="num">13.53</td>
-                    <td class="num">0.587</td>
-                    <td class="num">0.506</td>
-                    <td class="num">0.206</td>
-                    <td class="num">0.480</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">RoboSnap <span class="cite">(Zhang et al., 2026)</span></th>
-                    <td class="num">10.30</td>
-                    <td class="num">0.483</td>
-                    <td class="num">0.641</td>
-                    <td class="num">0.209</td>
-                    <td class="num">0.532</td>
-                  </tr>
-                  <tr>
-                    <td class="cat">Proprietary</td>
-                    <th scope="row">GPT-6 Astra</th>
-                    <td class="num">11.90</td>
-                    <td class="num">0.515</td>
-                    <td class="num">0.606</td>
-                    <td class="num">0.299</td>
-                    <td class="num">0.472</td>
-                  </tr>
-                  <tr class="wm">
-                    <td class="cat">Ours</td>
-                    <th scope="row">WorldMirror</th>
-                    <td class="num">13.57</td>
-                    <td class="num">0.570</td>
-                    <td class="num">0.427</td>
-                    <td class="num">0.168</td>
-                    <td class="num">0.570</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </figure>
-        </details>
-        <details class="result-data" id="layout"><summary>Table 3 · Spatial layout<span>Full results</span></summary>
-          <p class="table-lead">Layout is a separate contract from pixels: WorldMirror is best on relative distance, and GPT-6 Astra is better on IoU and position error.</p>
-          <figure class="paper-table-block">
-            <figcaption>Table 3</figcaption>
-            <div class="paper-table-scroll" tabindex="0">
-              <table class="paper-table">
-                <thead>
-                  <tr>
-                    <th scope="col" class="left">Category</th>
-                    <th scope="col" class="left">Method</th>
-                    <th scope="col">IoU ↑</th>
-                    <th scope="col">Pos. Err. ↓</th>
-                    <th scope="col">Rel. Vec. ↓</th>
-                    <th scope="col">Rel. Dist. ↓</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="cat" rowspan="3">Open-source</td>
-                    <th scope="row">RoLA <span class="cite">(Zhao et al., 2025)</span></th>
-                    <td class="num">0.232</td>
-                    <td class="num">30.65</td>
-                    <td class="num">0.814</td>
-                    <td class="num">0.542</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">RoboSnap <span class="cite">(Zhang et al., 2026)</span></th>
-                    <td class="num">0.313</td>
-                    <td class="num">27.79</td>
-                    <td class="num">0.644</td>
-                    <td class="num">0.583</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">SimFoundry <span class="cite">(Ranawaka et al., 2026)</span></th>
-                    <td class="num">0.169</td>
-                    <td class="num">19.54</td>
-                    <td class="num">0.627</td>
-                    <td class="num">0.507</td>
-                  </tr>
-                  <tr>
-                    <td class="cat">Proprietary</td>
-                    <th scope="row">GPT-6 Astra <span class="cite">(OpenAI, 2026)</span></th>
-                    <td class="num">0.598</td>
-                    <td class="num">8.72</td>
-                    <td class="num">0.552</td>
-                    <td class="num">0.331</td>
-                  </tr>
-                  <tr class="wm">
-                    <td class="cat">Ours</td>
-                    <th scope="row">WorldMirror</th>
-                    <td class="num">0.469</td>
-                    <td class="num">9.66</td>
-                    <td class="num">0.557</td>
-                    <td class="num">0.219</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </figure>
-        </details>
-        <details class="result-data" id="motion-replay"><summary>Table 4 · Trajectory replay<span>Full results</span></summary>
-          <p class="table-lead">These measurements describe recorded trajectories replayed in Isaac Sim. They do not measure real-robot policy performance.</p>
-          <figure class="paper-table-block">
-            <figcaption>Table 4</figcaption>
-            <div class="paper-table-scroll" tabindex="0">
-              <table class="paper-table">
-                <thead>
-                  <tr>
-                    <th scope="col" class="left" rowspan="2">Method</th>
-                    <th scope="colgroup" class="center" colspan="4">Motion Replay</th>
-                    <th scope="colgroup" class="center" colspan="2">Physical Interaction</th>
-                  </tr>
-                  <tr>
-                    <th scope="col">Disp. (cm)↓</th>
-                    <th scope="col">Final (cm)↓</th>
-                    <th scope="col">Dir. (°)↓</th>
-                    <th scope="col">DTW (cm)↓</th>
-                    <th scope="col">F1↑</th>
-                    <th scope="col">SR↑</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">RoLA <span class="cite">(Zhao et al., 2025)</span></th>
-                    <td class="num">24.70</td>
-                    <td class="num">40.80</td>
-                    <td class="num">53.00</td>
-                    <td class="num">10.30</td>
-                    <td class="num">–</td>
-                    <td class="num">–</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">GPT-6 Astra <span class="cite">(OpenAI, 2026)</span></th>
-                    <td class="num">11.17</td>
-                    <td class="num">21.98</td>
-                    <td class="num">81.30</td>
-                    <td class="num">10.82</td>
-                    <td class="num">0.653</td>
-                    <td class="num">40%</td>
-                  </tr>
-                  <tr class="wm">
-                    <th scope="row">WorldMirror</th>
-                    <td class="num">1.79</td>
-                    <td class="num">5.83</td>
-                    <td class="num">10.90</td>
-                    <td class="num">1.64</td>
-                    <td class="num">0.873</td>
-                    <td class="num">100%</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </figure>
-        </details>
+        <a class="text-link" href="https://arxiv.org/pdf/2610.31834" target="_blank" rel="noopener">View full results in paper ↗</a>
         <div class="result-section" id="diagnosis">
           <div class="section-kicker">05 · Agent refinement</div>
           <h2 class="section-title">What happens after <em>a failed replay?</em></h2>
@@ -846,119 +676,6 @@
             </div>
           </div>
         </div>
-        <details class="result-data" id="refinement"><summary>Table 5 · Refinement strategies<span>Full results</span></summary>
-          <p class="table-lead">Effect of verification-driven adaptive refinement on replay performance. One-pass performs reconstruction followed by a single replay attempt. Fixed Iterative repeatedly applies refinement without failure-aware diagnosis. Full WorldMirror performs structured failure diagnosis and targeted refinement.</p>
-          <figure class="paper-table-block">
-            <figcaption>Table 5</figcaption>
-            <div class="paper-table-scroll" tabindex="0">
-              <table class="paper-table">
-                <thead>
-                  <tr>
-                    <th scope="col" class="left">Strategy</th>
-                    <th scope="col">Success ↑</th>
-                    <th scope="col">Final (cm)↓</th>
-                    <th scope="col">Trans. (cm)↓</th>
-                    <th scope="col">Lift (cm)↓</th>
-                    <th scope="col">Dir. (°)↓</th>
-                    <th scope="col">DTW (cm)↓</th>
-                    <th scope="col">Replay Iter. ↓</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">One-pass</th>
-                    <td class="mark no" aria-label="No">✗</td>
-                    <td class="num">33.86</td>
-                    <td class="num">0</td>
-                    <td class="num">0</td>
-                    <td class="num">–</td>
-                    <td class="num">14.88</td>
-                    <td class="num">1</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Fixed Iterative</th>
-                    <td class="mark no" aria-label="No">✗</td>
-                    <td class="num">31.77</td>
-                    <td class="num">2.16</td>
-                    <td class="num">0.40</td>
-                    <td class="num">13.9</td>
-                    <td class="num">13.90</td>
-                    <td class="num">2</td>
-                  </tr>
-                  <tr class="wm">
-                    <th scope="row"><strong>Full</strong></th>
-                    <td class="mark yes wm" aria-label="Yes">✓</td>
-                    <td class="num"><strong>2.34</strong></td>
-                    <td class="num"><strong>32.98</strong></td>
-                    <td class="num"><strong>11.11</strong></td>
-                    <td class="num"><strong>3.70</strong></td>
-                    <td class="num"><strong>0.95</strong></td>
-                    <td class="num"><strong>4</strong></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </figure>
-        </details>
-        <details class="result-data" id="components"><summary>Table 6 · Component ablation<span>Full results</span></summary>
-          <p class="table-lead">Component ablation of WorldMirror on the rail manipulation task. The ablations remove stateful memory, adaptive routing, or feedback-driven refinement. The latter corresponds to the One-pass setting, which performs only one replay without subsequent refinement.</p>
-          <figure class="paper-table-block">
-            <figcaption>Table 6</figcaption>
-            <div class="paper-table-scroll" tabindex="0">
-              <table class="paper-table">
-                <thead>
-                  <tr>
-                    <th scope="col" class="left">Variant</th>
-                    <th scope="col">Success ↑</th>
-                    <th scope="col">Final (cm)↓</th>
-                    <th scope="col">Trans. (cm)↓</th>
-                    <th scope="col">Lift (cm)↓</th>
-                    <th scope="col">Dir. (°)↓</th>
-                    <th scope="col">DTW (cm)↓</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="wm">
-                    <th scope="row"><strong>Full</strong></th>
-                    <td class="mark yes wm" aria-label="Yes">✓</td>
-                    <td class="num"><strong>2.34</strong></td>
-                    <td class="num"><strong>32.98</strong></td>
-                    <td class="num"><strong>11.11</strong></td>
-                    <td class="num"><strong>3.70</strong></td>
-                    <td class="num"><strong>0.95</strong></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">w/o Stateful Memory</th>
-                    <td class="mark yes" aria-label="Yes">✓</td>
-                    <td class="num">2.35</td>
-                    <td class="num">33.00</td>
-                    <td class="num">11.23</td>
-                    <td class="num">3.75</td>
-                    <td class="num">0.97</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">w/o Adaptive Routing</th>
-                    <td class="mark no" aria-label="No">✗</td>
-                    <td class="num">9.86</td>
-                    <td class="num">42.23</td>
-                    <td class="num">6.45</td>
-                    <td class="num">7.93</td>
-                    <td class="num">2.60</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">w/o Feedback Refinement</th>
-                    <td class="mark no" aria-label="No">✗</td>
-                    <td class="num">33.86</td>
-                    <td class="num">0</td>
-                    <td class="num">0</td>
-                    <td class="num">–</td>
-                    <td class="num">14.88</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </figure>
-        </details>
         <div class="result-section" id="cases">
           <div class="section-kicker">06 · Qualitative gallery</div>
           <h2 class="section-title">Look closer, <em>frame by frame.</em></h2>
@@ -982,7 +699,7 @@
 
     <section class="section citation" id="citation">
       <div class="section-inner"><div class="section-kicker reveal" style="color:var(--cyan)">Citation</div><div class="citation-grid"><div class="reveal"><h2 class="section-title">Build on the <em>mirror.</em></h2><p class="citation-copy">Cite WorldMirror using the BibTeX entry.</p>
-        <div class="source-links"><a class="btn btn-primary" href="https://arxiv.org/abs/2610.31834" target="_blank" rel="noopener">Paper ↗</a><a class="btn btn-secondary" href="https://github.com/WorldMirror-page/worldmirror-page.github.io" target="_blank" rel="noopener">Website on GitHub ↗</a></div></div><div class="bib reveal"><button class="copy" id="copyBib">Copy BibTeX</button><code id="bibText">@misc{xu2026worldmirror,
+        <div class="source-links"><a class="btn btn-primary" href="https://arxiv.org/abs/2610.31834" target="_blank" rel="noopener">Paper ↗</a></div></div><div class="bib reveal"><button class="copy" id="copyBib">Copy BibTeX</button><code id="bibText">@misc{xu2026worldmirror,
   title={WorldMirror: Agentic Real-to-Sim Generation of Interactive Worlds from In-the-Wild Robot Demonstrations},
   author={Tianling Xu and Weijie Wan and Honghao Su and Kailun Su and Junyuan Tang and Huichi Zhou and Haozheng Zhang and Qi Xiong and Ping Luo and Wenbo Ding and Tianxing Chen and Yue Chen},
   year={2026},

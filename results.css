@@ -38,14 +38,6 @@
 .result-line i::after {content:''; width:var(--length); background:#92a9be}
 .result-line.ours {color:#066e67; font-weight:750}
 .result-line.ours i::after {background:#14988b}
-.result-data {border-top:1px solid #ccd9db; scroll-margin-top:85px}
-.result-data:last-of-type,#motion-replay {border-bottom:1px solid #ccd9db}
-.result-data summary {padding:20px 0; cursor:pointer; font-size:16px; font-weight:650; list-style:none}
-.result-data summary span {float:right; color:#13746d; font-size:14px}
-.result-data summary span::after {content:' ＋'}
-.result-data[open] summary span::after {content:' −'}
-.result-data figure {margin-bottom:30px}
-.result-data figcaption {display:none}
 #stages button {display:block; width:100%; border-radius:0; padding:19px; text-align:left; font-size:19px; border-left:3px solid #d5e1df; white-space:pre-wrap}
 #stages button[aria-pressed=true] {background:#e9f4ee; color:#086c65; border-color:#00867b}
 #stages span {display:block; font-size:15px; font-weight:400; line-height:1.55; margin:10px 0 0; color:#385369}
@@ -64,9 +56,6 @@
   .result-focus,.case-layout,.sample-pair {grid-template-columns:100%; gap:22px}
   .result-line {grid-template-columns:88px 1fr 46px; gap:6px; font-size:13px}
   .choices button,.gallery-tools select {font-size:13px; padding:9px}
-  .result-data summary {font-size:14px}
-  .result-data summary span {font-size:0}
-  .result-data summary span::after {font-size:16px}
   #stages button {padding:12px; font-size:16px}
   .split-photo span {top:8px; left:8px; padding:5px 8px; font-size:11px}
   #splitLabel {right:8px}
