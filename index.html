@@ -7,7 +7,7 @@
   <meta name="description" content="WorldMirror — Agentic real-to-sim generation of interactive worlds from in-the-wild robot demonstrations." />
   <title>WorldMirror</title>
   <link rel="icon" href="logo.png" type="image/png">
-  <link rel="preload" as="video" href="%E9%A3%9E%E4%B9%A620261012-120412.mp4" fetchpriority="high">
+  <link rel="preload" as="image" href="hero-bg.jpg">
   <style>
     :root {
       --ink: #0a1021;
@@ -63,6 +63,9 @@
     .authors:not(:empty) { max-width: 820px; margin: 22px auto 0; color: #17345a; font-size: 17px; line-height: 1.75; text-align: center; }
     .authors sup { font-size: .68em; line-height: 0; }
     .authors .author-affil, .authors .author-note { display: block; margin-top: 6px; color: #2c4a6e; font-size: 14px; text-align: center; }
+    #code-button { font-family: inherit; }
+    #code-status { flex-basis:100%; text-align:center; font-size:14px; font-weight:600; }
+    @media (max-width: 400px) { .hero .hero-cta .btn { padding-inline:14px; } }
     .hero-cta { margin-top: 28px; display:flex; justify-content: center; flex-wrap:wrap; gap: 12px; }
     .hero-cta .btn { padding: 12px 22px; font-size: 14px; }
     .btn { display:inline-flex; align-items:center; gap: 8px; border-radius: 999px; padding: 13px 18px; border: 1px solid transparent; font-size: 13px; font-weight: 800; letter-spacing: .02em; cursor:pointer; transition: transform .2s, background .2s, border .2s; }
@@ -128,17 +131,30 @@
     .art-frame { border:1px solid rgba(181,255,241,.28); border-radius: 22px; padding: 13px; background: rgba(255,255,255,.045); }
     .art-frame img { border-radius:13px; width:100%; height:auto; background:#f5f5ef; }
     .art-caption { display:flex; justify-content:space-between; gap: 14px; color:#8290aa; font-size:11px; text-transform:uppercase; letter-spacing:.09em; margin-top: 12px; }
-    .step-row { margin-top: 36px; display:grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
-    .step { text-align:left; border:1px solid rgba(181,255,241,.16); border-radius: 13px; padding: 15px 13px; min-height: 72px; color:#7e8ca7; background:transparent; cursor:pointer; transition:.2s; }
-    .step:hover, .step.is-active { border-color:var(--cyan); background: rgba(113,225,208,.1); color:var(--white); }
-    .step b { display:block; font-size:13px; line-height:1.18; letter-spacing:-.02em; }
-    .verify-module { width: 100%; margin-top: 9px; min-height: 0; display: flex; align-items: center; gap: 16px; }
-    .verify-module .verify-kicker { flex: none; color: var(--cyan); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-    .verify-module b { font-weight: 650; }
-    .loop-detail { margin-top: 17px; display:grid; grid-template-columns: 1fr auto; align-items:center; gap: 20px; border-top: 1px solid rgba(181,255,241,.2); border-bottom: 1px solid rgba(181,255,241,.2); padding: 18px 0; }
-    .detail-copy strong { display:block; font-size:17px; }
-    .detail-copy span { color:#8e9ab2; font-size:13px; }
-    .detail-tag { padding: 8px 10px; border-radius: 8px; color:var(--ink); background:var(--lime); font-size:10px; letter-spacing:.1em; font-weight:900; text-transform:uppercase; }
+    .method-loop { margin:60px auto; display:grid; grid-template-columns: 1.2fr 1fr; align-items:center; gap:6%; max-width:1040px; color:var(--ink); }
+    .orbit { position:relative; width:min(72%,360px); aspect-ratio:1; margin:42px auto 62px; border:1px solid #8fbdb9; border-radius:50%; background:radial-gradient(circle,#d8f2eb 0%,transparent 65%); }
+    .orbit::before { content:""; position:absolute; inset:13%; border:1px dashed #96c8c3; border-radius:50%; }
+    .orbit-arm { position:absolute; inset:-1px; border-radius:50%; background:conic-gradient(from -60deg,transparent,#13867f 60deg,transparent 60deg); mask:radial-gradient(closest-side,transparent calc(100% - 4px),black calc(100% - 3px)); transition:transform .75s ease-in-out; }
+    .orbit-node { position:absolute; top:50%; left:50%; width:98px; height:52px; transform:translate(-50%,-50%); display:grid; justify-items:center; align-content:center; background:none; border:0; color:#39536c; cursor:pointer; padding:0; }
+    .orbit-node svg { width:48px; height:48px; padding:11px; border-radius:50%; background:#fffefa; border:1px solid #99c7c2; transition:.3s; }
+    .orbit-node b { position:absolute; top:100%; font-size:14px; background:#fbfaf6; padding:0 4px; border-radius:4px; }
+    .orbit-node:hover svg,.orbit-node[aria-pressed=true] svg { background:#087c77; color:white; border-color:#087c77; box-shadow:0 0 0 6px #42bcaa26; }
+    .orbit-node[aria-pressed=true] b { color:#08736f; }
+    .orbit-hub { position:absolute; inset:30%; display:grid; place-content:center; justify-items:center; gap:6px; font-size:clamp(16px,2vw,24px); }
+    .orbit-toggle { display:flex; gap:6px; align-items:center; color:#116b68; font-size:13px; font-weight:600; border:0; background:none; padding:8px; cursor:pointer; }
+    .orbit-toggle::before { content:""; width:8px; height:10px; border-inline:3px solid; box-sizing:border-box; }
+    .orbit-toggle.paused::before { border:5px solid transparent; border-left:8px solid; width:0; }
+    .orbit-copy { min-height:240px; }
+    .orbit-copy h3 { font-size:clamp(28px,3vw,42px); line-height:1.1; letter-spacing:-.04em; margin:18px 0; }
+    .orbit-copy p { font-size:17px; line-height:1.6; color:#455d74; margin:0; }
+    @media (max-width:800px) {
+      .method-loop { grid-template-columns:1fr; gap:0; margin:32px auto; }
+      .orbit { width:min(76%,300px); }
+      .orbit-node svg { width:40px; height:40px; padding:9px; }
+      .orbit-node b { font-size:12px; top:94%; }
+      .orbit-copy { text-align:center; min-height:210px; }
+      .orbit-copy p { font-size:15px; }
+    }
     .fidelity { background: var(--paper-2); }
     .metric-strip { margin-top: 52px; display:grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
     .metric-card { background: var(--paper); border: 1px solid var(--line); border-radius: 17px; padding: 22px; }
@@ -187,7 +203,6 @@
     .paper-table tr.group th { text-align: left; font-size: 12px; font-weight: 750; color: #5d7390; background: rgba(23,52,90,.035); padding-top: 14px; }
     .paper-table td.cat { color: #5d7390; font-size: 12px; font-weight: 700; }
     .paper-table tr.wm td.cat { color: #17345a; }
-    .paper-table tr.wm th, .paper-table tr.wm td, .paper-table th.wm, .paper-table td.wm { background: rgba(84,203,187,.28); }
     .paper-table tr.wm th, .paper-table th.wm { color: #17345a; }
     .paper-table tbody tr:last-child th, .paper-table tbody tr:last-child td { border-bottom: 0; }
     .gallery { background:#0f1a31; color:var(--white); }
@@ -215,14 +230,21 @@
     .footer-inner { max-width:var(--max); margin:auto; display:flex; justify-content:space-between; gap:20px; }
     .reveal { opacity:1; transform:translateY(22px); transition:opacity .65s ease, transform .65s ease; }
     .reveal.visible { opacity:1; transform:none; }
-    .paper-table.play.is-on tbody tr:not(.wm):not(.group) { animation:rowWash .7s ease both; }
-    .paper-table.marks.play.is-on tbody tr { animation:none; }
-    .paper-table.marks.play.is-on td.wm { animation:wmGlow .85s ease; }
-    @keyframes rowWash { 0% { background-color:rgba(84,203,187,.22); } 100% { background-color:transparent; } }
-    @keyframes wmGlow { 0% { box-shadow:inset 0 0 0 0 rgba(84,203,187,0); } 40% { box-shadow:inset 0 0 0 999px rgba(84,203,187,.5); } 100% { box-shadow:inset 0 0 0 0 rgba(84,203,187,0); } }
+    /* Keep values stationary. Only the comparison highlight fades in. */
+    .paper-table :is(tr.wm > *, th.wm, td.wm) { background-color: rgba(84,203,187,.17); }
+    @media (prefers-reduced-motion: no-preference) {
+      .paper-table.highlighted :is(tr.wm > *, th.wm, td.wm) {
+        animation: highlight-result .55s ease-out;
+      }
+      @keyframes highlight-result { from { background-color: transparent; } }
+      .paper-table tbody tr:not(.group) { transition: background-color .15s ease; }
+    }
+    @media (hover:hover) {
+      .paper-table tbody tr:not(.group):hover { background-color: rgba(23,127,131,.055); }
+    }
     @media (prefers-reduced-motion: reduce) {
       .reveal { transform:none; transition:none; }
-      .bar-fill, .paper-table.play.is-on tbody tr, .paper-table.marks.play.is-on td.wm { transition:none; animation:none; }
+      .bar-fill { transition:none; animation:none; }
       .metric-bars.will-play .bar-row, .metric-bars.will-play + .chart-caption { opacity:1; transform:none; transition:none; }
     }
     .lightbox { position:fixed; inset:0; z-index:120; display:grid; place-items:center; padding:30px; background:rgba(3,6,16,.9); opacity:0; visibility:hidden; transition:.25s; }
@@ -236,7 +258,6 @@
     @media (max-width: 940px) {
       .hero { padding-top: 112px; }
       .intro-grid, .method-intro, .evidence-grid, .citation-grid { grid-template-columns:1fr; gap:32px; }
-      .step-row { grid-template-columns: repeat(3,1fr); }
       .gallery-layout { grid-template-columns:1fr; }
       .gallery-tabs { grid-template-columns:repeat(2,1fr); }
     }
@@ -254,8 +275,6 @@
       .signal-inner { display:block; }
       .signal-inner > span { display:block; margin-top:6px; }
       .metric-strip { grid-template-columns:1fr; }
-      .step-row { grid-template-columns:repeat(2,1fr); }
-      .loop-detail { grid-template-columns: 1fr; }
       .detail-tag { justify-self:start; }
       .bar-row { grid-template-columns: 93px 1fr 43px; gap:8px; }
       .gallery-tabs { grid-template-columns:1fr; }
@@ -301,12 +320,6 @@
     .method-copy { color: #5e7189; }
     .art-frame { border-color: rgba(23,127,131,.24); background: rgba(255,255,255,.72); }
     .art-caption { color: #71859c; }
-    .step { border-color: rgba(23,127,131,.22); color: #667b92; }
-    .step:hover, .step.is-active { border-color: #238b81; background: rgba(84,203,187,.14); color: var(--ink); }
-    .verify-module .verify-kicker { color: #238b81; }
-    .loop-detail { border-color: rgba(23,127,131,.26); }
-    .detail-copy span { color: #667b92; }
-    .detail-tag { background: var(--orange); }
     .fidelity { background: #f0eee5; }
     .metric-card { background: rgba(255,255,255,.68); }
     .gallery { background: #fbfaf6; color: var(--ink); }
@@ -392,13 +405,13 @@
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-bg" aria-hidden="true">
-        <video class="is-active is-front" src="%E9%A3%9E%E4%B9%A620261012-120412.mp4" autoplay muted playsinline preload="auto" fetchpriority="high"></video>
-        <video data-src="%E9%A3%9E%E4%B9%A620261012-173756.mp4" muted playsinline preload="none"></video>
+        <video poster="hero-bg.jpg" class="is-active is-front" src="hero-120412.mp4" autoplay muted playsinline preload="auto" fetchpriority="high"></video>
+        <video data-src="hero-173756.mp4" muted playsinline preload="none"></video>
       </div>
       <div class="hero-inner">
         <h1 id="hero-title"><span class="project-name">World<em>Mirror</em></span><span class="paper-title">Agentic Real-to-Sim Generation of Interactive Worlds from In-the-Wild Robot Demonstrations</span></h1>
         <p class="authors">Tianling Xu<sup>1,*</sup>, Weijie Wan<sup>1,*</sup>, Honghao Su<sup>1,*</sup>, Kailun Su<sup>1</sup>, Junyuan Tang<sup>1</sup>, Huichi Zhou<sup>4</sup>, Haozheng Zhang<sup>4</sup>, Qi Xiong<sup>1,2</sup>, Ping Luo<sup>3</sup>, Wenbo Ding<sup>1,2,†</sup>, Tianxing Chen<sup>1,3,†</sup>, Yue Chen<sup>1,5,†</sup><span class="author-affil"><sup>1</sup>Xspark AI <sup>2</sup>Tsinghua University <sup>3</sup>The University of Hong Kong <sup>4</sup>University College London <sup>5</sup>Peking University</span><span class="author-note"><sup>*</sup>Equal contribution. <sup>†</sup>Corresponding authors.</span></p>
-        <div class="hero-cta"><a class="btn btn-primary" href="https://arxiv.org/abs/2610.31834" target="_blank" rel="noopener">Paper</a><a class="btn btn-secondary" href="#replay">Replay</a></div>
+        <div class="hero-cta"><a class="btn btn-primary" href="https://arxiv.org/abs/2610.31834" target="_blank" rel="noopener">Paper</a><button class="btn btn-secondary" type="button" aria-expanded="false" aria-controls="code-status" id="code-button">Code</button><a class="btn btn-secondary" href="#replay">Replay</a><span id="code-status" role="status" hidden>Code is not publicly available yet.</span></div>
       </div>
     </section>
     <div class="signal"><div class="signal-inner"><div class="signal-flow"><span>RGB video</span><i></i><span>World program</span><i></i><span>Interactive twin</span><i></i><span>Trajectory replay</span></div><span>One shared camera-anchored coordinate system</span></div></div>
@@ -430,17 +443,27 @@
       <div class="section-inner">
         <div class="method-intro reveal"><div><div class="section-kicker">02 · Method</div><h2 class="section-title">An agent that <em>builds, checks,</em> and builds again.</h2></div><p class="method-copy">Instead of a fixed pipeline, a router agent maintains a structured world state, delegates to specialized tools, and uses verification feedback to decide what to revisit next.</p></div>
         <div class="method-art reveal"><div class="art-frame"><img src="framework-v5.png" width="4800" height="2700" alt="WorldMirror framework diagram showing the agentic real-to-sim reconstruction loop" loading="lazy" decoding="async" /></div></div>
-        <div class="step-row reveal" role="tablist" aria-label="Tools the router can call"><button class="step is-active" data-step="0"><b>Read demonstration</b></button><button class="step" data-step="1"><b>Decompose scene</b></button><button class="step" data-step="2"><b>Generate assets</b></button><button class="step" data-step="3"><b>Calibrate camera</b></button><button class="step" data-step="4"><b>Assemble world</b></button></div>
-        <button class="step verify-module reveal" data-step="5" type="button"><span class="verify-kicker">Verification</span><b>Judge the reconstructed world, then return the feedback to the router.</b></button>
-        <div class="loop-detail reveal" aria-live="polite"><div class="detail-copy"><strong>Read the demonstration</strong><span>Ground the world state in the observed scene, instruction, and robot trajectory.</span></div><div class="detail-tag">Observe</div></div>
+        <div class="method-loop reveal" role="group" aria-label="Router workflow">
+          <div class="orbit">
+            <div class="orbit-arm"></div>
+            <div class="orbit-hub"><strong>Router</strong><button type="button" class="orbit-toggle">Pause</button></div>
+            <button type="button" class="orbit-node" style="left:50%;top:0%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v14H3z M10 9l5 3-5 3z"/></svg><b>Read</b></button>
+            <button type="button" class="orbit-node" style="left:93.3%;top:25%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2l10 5-10 5L2 7z M2 12l10 5 10-5 M2 17l10 5 10-5"/></svg><b>Decompose</b></button>
+            <button type="button" class="orbit-node" style="left:93.3%;top:75%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10"/></svg><b>Generate</b></button>
+            <button type="button" class="orbit-node" style="left:50%;top:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 8V3h5 M16 3h5v5 M21 16v5h-5 M8 21H3v-5 M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg><b>Calibrate</b></button>
+            <button type="button" class="orbit-node" style="left:6.7%;top:75%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><b>Assemble</b></button>
+            <button type="button" class="orbit-node" style="left:6.7%;top:25%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 12l3 3 6-7 M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0"/></svg><b>Verify</b></button>
+          </div>
+          <div class="orbit-copy"><div class="section-kicker"></div><h3></h3><p></p></div>
+        </div>
         <div class="method-scope reveal" id="scope">
           <h2 class="section-title">What real-to-sim systems <em>can do.</em></h2>
           <p class="demo-lead">Table 1 marks which real-to-sim systems reconstruct the scene, replay a demonstration, and close the loop.</p>
         </div>
-        <figure class="paper-table-block reveal">
+        <figure class="paper-table-block">
           <figcaption>Table 1</figcaption>
           <div class="paper-table-scroll" tabindex="0">
-            <table class="paper-table wide marks play">
+            <table class="paper-table wide">
               <thead>
                 <tr>
                   <th scope="col" class="left">Capability</th>
@@ -614,12 +637,12 @@
     <section class="section gallery" id="qualitative">
       <div class="section-inner">
         <div class="reveal"><div class="section-kicker">04 · Qualitative</div></div>
-        <div class="placed-table reveal" id="appearance">
+        <div class="placed-table" id="appearance">
           <p class="table-lead">Appearance is measured on the same ten exterior views.</p>
           <figure class="paper-table-block">
             <figcaption>Table 2</figcaption>
             <div class="paper-table-scroll" tabindex="0">
-              <table class="paper-table play">
+              <table class="paper-table">
                 <thead>
                   <tr>
                     <th scope="col" class="left">Type</th>
@@ -672,12 +695,12 @@
             </div>
           </figure>
         </div>
-        <div class="placed-table reveal" id="layout">
+        <div class="placed-table" id="layout">
           <p class="table-lead">Layout is a separate contract from pixels: WorldMirror is best on relative distance, and GPT-6 Astra is better on IoU and position error.</p>
           <figure class="paper-table-block">
             <figcaption>Table 3</figcaption>
             <div class="paper-table-scroll" tabindex="0">
-              <table class="paper-table play">
+              <table class="paper-table">
                 <thead>
                   <tr>
                     <th scope="col" class="left">Category</th>
@@ -735,12 +758,12 @@
         <div class="reveal subsection-head" id="evidence"><h2 class="section-title">Fidelity is a <em>three-part contract.</em></h2></div>
         <div class="metric-strip"><article class="metric-card cyan reveal"><span>Motion replay</span><strong data-count="1.79" data-decimals="2" data-suffix=" cm">1.79 cm</strong><p>Displacement error when the recorded trajectory is replayed in Isaac Sim.</p></article><article class="metric-card orange reveal"><span>Physical interaction</span><strong data-count="0.873" data-decimals="3">0.873</strong><p>Contact F1 during that same replay.</p></article><article class="metric-card lime reveal"><span>Replay success</span><strong data-count="100" data-decimals="0" data-suffix="%">100%</strong><p>Recorded trajectories that complete in simulation, without retargeting.</p></article></div>
         <div class="evidence-grid"><div class="evidence-copy reveal"><h3>The recorded motion still fits the reconstructed world.</h3><p>The comparison is trajectory replay in Isaac Sim, not a real-robot policy evaluation. Lower displacement error means the replay stays closer to the demonstration.</p></div><div class="chart-card reveal"><div class="metric-bars"><div class="bar-row"><label>WorldMirror</label><div class="bar-track"><div class="bar-fill" data-width="94%"></div></div><small data-count="1.79" data-decimals="2">1.79</small></div><div class="bar-row"><label>GPT-6 Astra</label><div class="bar-track"><div class="bar-fill" data-width="48%"></div></div><small data-count="11.17" data-decimals="2">11.17</small></div><div class="bar-row"><label>RoLA</label><div class="bar-track"><div class="bar-fill" data-width="18%"></div></div><small data-count="24.70" data-decimals="2">24.70</small></div></div><p class="chart-caption">Displacement error in centimeters. Longer bars correspond to lower error.</p></div></div>
-        <div class="placed-table reveal" id="motion-replay">
+        <div class="placed-table" id="motion-replay">
           <p class="table-lead">The cards above are the headline of this table: trajectory replay in Isaac Sim, not a real-robot policy result.</p>
           <figure class="paper-table-block">
             <figcaption>Table 4</figcaption>
             <div class="paper-table-scroll" tabindex="0">
-              <table class="paper-table play">
+              <table class="paper-table">
                 <thead>
                   <tr>
                     <th scope="col" class="left" rowspan="2">Method</th>
@@ -806,12 +829,12 @@
             </div>
           </div>
         </div>
-        <div class="placed-table reveal" id="refinement">
+        <div class="placed-table" id="refinement">
           <p class="table-lead">Effect of verification-driven adaptive refinement on replay performance. One-pass performs reconstruction followed by a single replay attempt. Fixed Iterative repeatedly applies refinement without failure-aware diagnosis. Full WorldMirror performs structured failure diagnosis and targeted refinement.</p>
           <figure class="paper-table-block">
             <figcaption>Table 5</figcaption>
             <div class="paper-table-scroll" tabindex="0">
-              <table class="paper-table play">
+              <table class="paper-table">
                 <thead>
                   <tr>
                     <th scope="col" class="left">Strategy</th>
@@ -860,12 +883,12 @@
             </div>
           </figure>
         </div>
-        <div class="placed-table reveal" id="components">
+        <div class="placed-table" id="components">
           <p class="table-lead">Component ablation of WorldMirror on the rail manipulation task. The ablations remove stateful memory, adaptive routing, or feedback-driven refinement. The latter corresponds to the One-pass setting, which performs only one replay without subsequent refinement.</p>
           <figure class="paper-table-block">
             <figcaption>Table 6</figcaption>
             <div class="paper-table-scroll" tabindex="0">
-              <table class="paper-table play">
+              <table class="paper-table">
                 <thead>
                   <tr>
                     <th scope="col" class="left">Variant</th>
@@ -947,16 +970,15 @@
       const status = document.getElementById("splatStatus");
       if (status) status.textContent = "Open this page through a local server. A file:// address cannot load the 3D scene.";
     }
-    window.whenHeroReady = function (start) {
-      const first = document.querySelector(".hero-bg video.is-front");
-      let started = false;
-      const go = () => { if (started) return; started = true; start(); };
-      if (!first) { go(); return; }
-      if (first.readyState >= 3) { go(); return; }
-      first.addEventListener("canplay", go, { once: true });
-      first.addEventListener("error", go, { once: true });
-      window.setTimeout(go, 8000);
-    };
+    // Start each section independently, shortly before it enters the viewport.
+    function loadNearby(id, start) {
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        start();
+      }, { rootMargin: '900px 0px' });
+      observer.observe(document.getElementById(id));
+    }
   </script>
   <script type="module">
     import * as THREE from "three";
@@ -1194,15 +1216,6 @@
       busy = true;
       let loaded = index;
       try {
-        const gate = window.visibleVideosReady;
-        if (gate && typeof gate.then === "function") {
-          try { await gate; }
-          catch (error) {
-            queued = null;
-            status.textContent = window.freshVideoError || "The scene videos did not load, so the 3D scene was not started.";
-            return;
-          }
-        }
         if (queued !== null) {
           loaded = queued;
           queued = null;
@@ -1273,14 +1286,17 @@
     const requestedScene = new URLSearchParams(location.search).get("scene");
     const initialScene = Math.max(0, splatScenes.findIndex((scene) => scene[0].toLowerCase() === requestedScene || scene[2] === requestedScene));
     const startInitialScene = () => { if (!splatArmed) showSplatScene(initialScene); };
-    const videosFirst = window.visibleVideosReady;
-    if (videosFirst && typeof videosFirst.then === "function") videosFirst.then(startInitialScene, () => {
-      status.textContent = window.freshVideoError || "The scene videos did not load, so the 3D scene was not started.";
-    });
-    else window.whenHeroReady(startInitialScene);
+    if (requestedScene) startInitialScene();
+    else loadNearby('scene3d', startInitialScene);
     }
   </script>
   <script>
+    const codeButton = document.getElementById('code-button');
+    const codeStatus = document.getElementById('code-status');
+    codeButton.addEventListener('click', () => {
+      codeStatus.hidden = !codeStatus.hidden;
+      codeButton.setAttribute('aria-expanded', String(!codeStatus.hidden));
+    });
     const heroVideos = [...document.querySelectorAll('.hero-bg video')];
     if (heroVideos.length) {
       let active = 0;
@@ -1413,39 +1429,16 @@
       elements.forEach(el => observer.observe(el));
     }
     watch(document.querySelectorAll('.reveal'), 0.12, el => replayClass(el, 'visible'), el => el.classList.remove('visible'));
-    document.querySelectorAll('.paper-table.play').forEach(table => {
-      const marks = table.classList.contains('marks');
-      [...table.tBodies[0].rows].forEach((row, i) => {
-        const base = i * (marks ? 50 : 70);
-        if (reduceMotion) return;
-        if (marks) {
-          [...row.children].forEach((cell, c) => {
-            if (!cell.classList.contains('mark')) return;
-            cell.style.animationDelay = (base + (cell.classList.contains('wm') ? 360 : Math.max(0, c - 1) * 45)) + 'ms';
-          });
-        } else {
-          row.style.animationDelay = (base + (row.classList.contains('wm') ? 90 : 0)) + 'ms';
+    if (!reduceMotion) {
+      const results = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.closest('table').classList.add('highlighted');
+          results.unobserve(entry.target);
         }
       });
-    });
-    function tableNumbers(table, fn) {
-      table.querySelectorAll('tr.wm td.num').forEach(cell => fn(cell.querySelector('strong') || cell));
+      document.querySelectorAll('.paper-table :is(thead th.wm, tbody tr.wm)').forEach(result => results.observe(result));
     }
-    watch(document.querySelectorAll('.paper-table.play'), 0.08, table => {
-      replayClass(table, 'is-on');
-      if (reduceMotion || table.classList.contains('marks')) return;
-      tableNumbers(table, node => {
-        const match = (node.dataset.finalText || node.textContent).trim().match(/^(-?\d+(?:\.\d+)?)(.*)$/);
-        if (!match) return;
-        const decimals = (match[1].split('.')[1] || '').length;
-        const delay = parseFloat(node.parentElement.style.animationDelay) || parseFloat(node.closest('tr').style.animationDelay) || 0;
-        later(table, () => countUp(node, Number(match[1]), decimals, match[2], 650), delay);
-      });
-    }, table => {
-      clearLater(table);
-      table.classList.remove('is-on');
-      tableNumbers(table, restoreCount);
-    });
     watch(document.querySelectorAll('.metric-card'), 0.4, card => {
       card.querySelectorAll('strong[data-count]').forEach(el => countUp(el, Number(el.dataset.count), Number(el.dataset.decimals || 0), el.dataset.suffix || '', 900));
     }, card => {
@@ -1493,14 +1486,40 @@
       ['Assemble the world','Write the executable world program: assets, poses, camera, and robot trajectory.','Execute'],
       ['Iterative verification','Judge reconstruction, spatial layout, and trajectory replay. The feedback returns to the router, which chooses what to revise.','Verify']
     ];
-    const detail = document.querySelector('.loop-detail');
-    document.querySelectorAll('.step').forEach(button => button.addEventListener('click', () => {
-      document.querySelectorAll('.step').forEach(b => b.classList.remove('is-active')); button.classList.add('is-active');
-      const i = Number(button.dataset.step), s = steps[i];
-      detail.querySelector('.detail-copy strong').textContent = s[0];
-      detail.querySelector('.detail-copy span').textContent = s[1];
-      detail.querySelector('.detail-tag').textContent = s[2];
+    const loopPanel = document.querySelector('.method-loop');
+    const nodes = [...loopPanel.querySelectorAll('.orbit-node')];
+    const toggleLoop = loopPanel.querySelector('.orbit-toggle');
+    const copy = loopPanel.querySelector('.orbit-copy');
+    let turn = 0, paused = reduceMotion, inView = false, cycleTimer;
+    function showStep() {
+      const index = turn % steps.length;
+      const [title, description, label] = steps[index];
+      nodes.forEach((node, i) => node.setAttribute('aria-pressed', i === index));
+      loopPanel.querySelector('.orbit-arm').style.transform = 'rotate(' + turn * 60 + 'deg)';
+      copy.querySelector('.section-kicker').textContent = '0' + (index + 1) + ' / 06 · ' + label;
+      copy.querySelector('h3').textContent = title;
+      copy.querySelector('p').textContent = description;
+    }
+    function syncCycle() {
+      clearInterval(cycleTimer);
+      toggleLoop.textContent = paused ? 'Play' : 'Pause';
+      toggleLoop.classList.toggle('paused', paused);
+      copy.setAttribute('aria-live', paused ? 'polite' : 'off');
+      if (inView && !paused) cycleTimer = setInterval(() => { turn++; showStep(); }, 5000);
+    }
+    nodes.forEach((node, i) => node.addEventListener('click', () => {
+      paused = true;
+      turn += (i - turn % steps.length + steps.length) % steps.length;
+      syncCycle();
+      showStep();
     }));
+    toggleLoop.addEventListener('click', () => { paused = !paused; syncCycle(); });
+    showStep();
+    syncCycle();
+    new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .25;
+      syncCycle();
+    }, { threshold: .25 }).observe(loopPanel);
 
     const galleryImage = document.getElementById('galleryImage');
     document.querySelectorAll('.gallery-tab').forEach(tab => tab.addEventListener('click', () => {
@@ -1572,11 +1591,6 @@
     const syncToken = { replay: 0, base: 0 };
     const groupAbort = { replay: null, base: null };
     const mediaBySrc = new Map();
-    let prefetchAbort = null;
-    const prefetchSettled = new Set();
-    let activePlaybacks = 0;
-    let replayRun = Promise.resolve();
-    let baseRun = Promise.resolve();
     let replayUserPick = false;
     let baselineUserPick = false;
     function bindUserPause(video) {
@@ -1629,7 +1643,6 @@
         if (signal) signal.addEventListener('abort', onAbort);
       });
     }
-    const sleep = (ms) => new Promise(resolve => window.setTimeout(resolve, ms));
     function inShot(video) {
       return !!(video && video.closest && video.closest('figure.shot'));
     }
@@ -1712,152 +1725,65 @@
       if (!mediaBySrc.has(src)) mediaBySrc.set(src, target);
       return target;
     }
-    function clipSettled(src) {
-      if (!src || prefetchSettled.has(src)) return true;
-      const video = mediaBySrc.get(src);
-      if (!video) return false;
-      if (video.error || video.dataset.prefetchState === 'error') return true;
-      return video.readyState >= 3;
-    }
-    function releasePrefetchVideo(src) {
-      const video = mediaBySrc.get(src);
-      if (!video || inShot(video)) return;
-      video.pause();
-      video.removeAttribute('src');
-      try { video.load(); } catch (e) {}
-      if (mediaBySrc.get(src) === video) mediaBySrc.delete(src);
-    }
-    function takePipeFor(srcs) {
-      const keep = new Set((srcs || []).filter(Boolean));
-      if (prefetchAbort) {
-        prefetchAbort.abort();
-        prefetchAbort = null;
-      }
-      const drop = [];
-      mediaBySrc.forEach((video, src) => {
-        if (keep.has(src) || inShot(video)) return;
-        if (video.dataset.prefetchHold !== '1') return;
-        if (video.readyState >= 3 || video.error || video.dataset.prefetchState === 'error' || video.dataset.prefetchState === 'timeout') return;
-        drop.push(src);
-      });
-      drop.forEach(releasePrefetchVideo);
-    }
-    function markClipSettled(src, reason) {
-      if (!src) return;
-      if (reason === 'timeout' || reason === 'error' || reason === 'absent') prefetchSettled.add(src);
-    }
-    async function prefetchOne(src, signal) {
-      if (!src || clipSettled(src)) return 'skipped';
-      const existing = mediaBySrc.get(src);
-      if (existing) {
-        const reason = await waitUntilPlayable(existing, signal);
-        markClipSettled(src, reason);
-        return reason;
-      }
-      if (signal && signal.aborted) return 'aborted';
-      const video = document.createElement('video');
-      video.muted = true;
-      video.defaultMuted = true;
-      video.playsInline = true;
-      video.preload = 'auto';
-      video.dataset.prefetchHold = '1';
-      video.setAttribute('playsinline', '');
-      park(video);
-      mediaBySrc.set(src, video);
-      const nudge = () => { if (!signal || !signal.aborted) video.play().catch(() => {}); };
-      video.addEventListener('loadeddata', nudge, { once: true });
-      video.src = src;
-      const reason = await waitUntilPlayable(video, signal);
-      if (video.readyState >= 3 && !inShot(video)) video.pause();
-      if (reason === 'error' || reason === 'absent') {
-        video.dataset.prefetchState = 'error';
-        prefetchSettled.add(src);
-      } else if (reason === 'timeout') {
-        video.dataset.prefetchState = 'timeout';
-        prefetchSettled.add(src);
-        releasePrefetchVideo(src);
-      }
-      return reason;
-    }
-    async function prefetchGroup(srcs) {
-      const unique = [...new Set((srcs || []).filter(Boolean))];
-      while (unique.some(src => !clipSettled(src))) {
-        while (activePlaybacks > 0) await sleep(40);
-        const todo = unique.filter(src => !clipSettled(src));
-        if (!todo.length) return;
-        const controller = new AbortController();
-        prefetchAbort = controller;
-        const reasons = await Promise.all(todo.map(src => prefetchOne(src, controller.signal)));
-        if (prefetchAbort === controller) prefetchAbort = null;
-        if (!controller.signal.aborted && !reasons.includes('aborted')) return;
-      }
-    }
     async function playSynced(group, clips) {
       const generation = ++syncToken[group];
       if (groupAbort[group]) groupAbort[group].abort();
       const run = new AbortController();
       groupAbort[group] = run;
       const list = clips.filter(clip => clip.video && clip.src && !clip.video.hidden);
-      takePipeFor(list.map(clip => clip.src));
       if (!list.length) return;
-      activePlaybacks += 1;
-      try {
-        const alive = () => generation === syncToken[group] && !run.signal.aborted;
-        const mounted = [];
-        for (let i = 0; i < list.length; i++) {
-          if (!alive()) return;
-          const clip = list[i];
-          const video = mountSrc(clip.video, clip.src);
-          clip.video = video;
-          bindUserPause(video);
-          delete video.dataset.userPaused;
-          delete video.dataset.syncLive;
-          video.muted = true;
-          video.loop = true;
-          video.playsInline = true;
-          video.autoplay = true;
-          video.controls = true;
-          if (group === 'replay' && i === 0) {
-            video.fetchPriority = 'high';
-            video.setAttribute('fetchpriority', 'high');
-          }
-          video.preload = 'auto';
-          if (clip.origin) video.dataset.origin = clip.origin;
-          if (video.getAttribute('src') !== clip.src) video.src = clip.src;
-          mounted.push(video);
+      const alive = () => generation === syncToken[group] && !run.signal.aborted;
+      const mounted = [];
+      for (let i = 0; i < list.length; i++) {
+        if (!alive()) return;
+        const clip = list[i];
+        const video = mountSrc(clip.video, clip.src);
+        clip.video = video;
+        bindUserPause(video);
+        delete video.dataset.userPaused;
+        delete video.dataset.syncLive;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.autoplay = true;
+        video.controls = true;
+        if (group === 'replay' && i === 0) {
+          video.fetchPriority = 'high';
+          video.setAttribute('fetchpriority', 'high');
         }
-        const results = await Promise.all(mounted.map(video => {
-          if (!alive()) return 'aborted';
-          if ((video.readyState >= 3 && !video.error) || video.error) return video.error ? 'error' : 'canplay';
-          return waitUntilPlayable(video, run.signal);
-        }));
-        if (!alive() || results.includes('aborted')) return;
-        mounted.forEach((video, index) => {
-          markClipSettled(video.getAttribute('src'), results[index]);
-          const failed = results[index] === 'error' || results[index] === 'absent' || video.error;
-          if (!failed) return;
-          const key = video.getAttribute('data-video');
-          if (key && baseEmpty[key]) {
-            video.hidden = true;
-            baseEmpty[key].hidden = false;
-          }
-        });
-        mounted.forEach(video => {
-          if (!video || video.error || video.hidden || !video.getAttribute('src')) return;
-          video.playbackRate = 1;
-          video.loop = true;
-          if (video.dataset.userPaused === '1') {
-            video.dataset.syncLive = '1';
-            return;
-          }
-          try { video.currentTime = 0; } catch (e) {}
-          video.dataset.syncLive = '1';
-          video.controls = true;
-          video.play().catch(() => {});
-        });
-      } finally {
-        activePlaybacks -= 1;
+        video.preload = 'auto';
+        if (clip.origin) video.dataset.origin = clip.origin;
+        if (video.getAttribute('src') !== clip.src) video.src = clip.src;
+        mounted.push(video);
       }
+      const results = await Promise.all(mounted.map(video => {
+        if (!alive()) return 'aborted';
+        if ((video.readyState >= 3 && !video.error) || video.error) return video.error ? 'error' : 'canplay';
+        return waitUntilPlayable(video, run.signal);
+      }));
+      if (!alive() || results.includes('aborted')) return;
+      mounted.forEach((video, index) => {
+        const failed = results[index] === 'error' || results[index] === 'absent' || video.error;
+        if (!failed) return;
+        const key = video.getAttribute('data-video');
+        if (key && baseEmpty[key]) {
+          video.hidden = true;
+          baseEmpty[key].hidden = false;
+        }
+      });
+      mounted.forEach(video => {
+        if (!video || video.error || video.hidden || !video.getAttribute('src')) return;
+        video.playbackRate = 1;
+        video.loop = true;
+        if (video.dataset.userPaused === '1') {
+          video.dataset.syncLive = '1';
+          return;
+        }
+        try { video.currentTime = 0; } catch (e) {}
+        video.dataset.syncLive = '1';
+        video.controls = true;
+        video.play().catch(() => {});
+      });
     }
     async function selectScene(index) {
       const scene = scenes[index];
@@ -1875,9 +1801,7 @@
         placeClip(demoVideos[key], src, src);
         return { video: demoVideos[key], src, origin: src };
       });
-      const job = playSynced('replay', clips);
-      replayRun = Promise.resolve(job).then(() => {}, () => {});
-      return job;
+      return playSynced('replay', clips);
     }
     scenes.forEach((scene, index) => {
       const tab = document.createElement('button');
@@ -1985,9 +1909,7 @@
         return { key: clip.key, video: clip.video, src: clip.src, origin: clip.src };
       });
       baseCaption.textContent = scene[2];
-      const job = playSynced('base', readyClips);
-      baseRun = Promise.resolve(job).then(() => {}, () => {});
-      return job;
+      return playSynced('base', readyClips);
     }
     baselineScenes.forEach((scene, index) => {
       const tab = document.createElement('button');
@@ -1998,39 +1920,12 @@
       tab.addEventListener('click', () => { baselineUserPick = true; selectBaseline(index); });
       baseSwitch.appendChild(tab);
     });
-    function replaySourcesFor(scene) {
-      return [0, 1, 2, 3].map(i => {
-        const rel = scene[i + 2];
-        const id = rel.split('/')[0];
-        const fresh = i >= 2 ? freshClip(id, i === 2 ? 'third' : 'wrist') : '';
-        return fresh || (demoRoot + rel);
-      });
-    }
-    function compareSourcesFor(scene) {
-      const sources = [];
-      Object.entries(baseReplayMethods).forEach(([key, file]) => {
-        if (!file || (key === 'ours' && !scene[3])) return;
-        sources.push(baselineClipSrc(scene, key, file));
-      });
-      return sources;
-    }
-    const splatStatusEl = document.getElementById('splatStatus');
-    const runStep = async (fn) => { try { await fn(); } catch (error) { console.error(error); } };
-    window.freshVideoError = '';
-    window.visibleVideosReady = (async () => {
-      if (splatStatusEl) splatStatusEl.textContent = 'Loading videos…';
-      await new Promise(resolve => window.whenHeroReady(resolve));
-      if (!replayUserPick) await runStep(() => selectScene(0));
-      await runStep(() => replayRun);
-      if (!baselineUserPick) await runStep(() => selectBaseline(0));
-      await runStep(() => baseRun);
-      for (let index = 0; index < scenes.length; index++) {
-        await runStep(() => prefetchGroup(replaySourcesFor(scenes[index])));
-        const baseline = baselineScenes.find(scene => scene[1] === scenes[index][0]);
-        if (!baseline) continue;
-        await runStep(() => prefetchGroup(compareSourcesFor(baseline)));
-      }
-    })();
+    loadNearby('replay', () => {
+      if (!replayUserPick) selectScene(0);
+    });
+    loadNearby('baselines', () => {
+      if (!baselineUserPick) selectBaseline(0);
+    });
 
     const navTarget = { story: 'story', abstract: 'abstract', method: 'method', replay: 'replay', scene3d: 'replay', baselines: 'replay', qualitative: 'qualitative', citation: 'citation' };
     const sections = [...document.querySelectorAll('main section[id]')];
